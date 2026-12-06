@@ -1,0 +1,83 @@
+{
+  "_meta": {
+    "code": "es",
+    "name": "Español"
+  },
+  "system": {
+    "welcome": "¡Bienvenido a la API de {project_name}!"
+  },
+  "auth": {
+    "invalid_credentials": "Usuario o contraseña incorrectos",
+    "credentials_invalid": "No se pudieron validar las credenciales",
+    "admin_only": "Solo los administradores pueden realizar esta acción",
+    "superadmin_only": "Solo los superadministradores pueden realizar esta acción",
+    "api_key_missing": "Falta la clave de API",
+    "api_key_invalid_format": "Formato de clave de API inválido",
+    "api_key_invalid": "Clave de API inválida",
+    "username_already_registered": "El nombre de usuario ya está registrado",
+    "email_already_registered": "El correo electrónico ya está registrado",
+    "username_in_use": "Este nombre de usuario ya está en uso",
+    "invalid_or_expired_token": "Token inválido o expirado",
+    "user_not_found": "Usuario no encontrado",
+    "password_recovery_sent": "Si este correo electrónico está registrado, se enviará un enlace de recuperación.",
+    "password_updated": "¡Contraseña actualizada con éxito!",
+    "api_key_not_found": "Clave no encontrada",
+    "api_key_revoked": "Clave revocada con éxito",
+    "invalid_language": "Idioma no compatible: {language}",
+    "rate_limit_exceeded": "Demasiadas solicitudes. Por favor, inténtalo de nuevo más tarde.",
+    "email_not_verified": "Por favor, verifica tu correo electrónico antes de iniciar sesión.",
+    "email_verified": "¡Correo electrónico verificado con éxito!",
+    "email_already_verified": "El correo electrónico ya está verificado.",
+    "verification_sent": "Si este correo electrónico está registrado, se ha enviado un enlace de verificación.",
+    "invalid_refresh_token": "Refresh token inválido o expirado",
+    "logged_out": "Sesión cerrada con éxito",
+    "csrf_invalid": "Token CSRF inválido o ausente",
+    "account_locked": "Cuenta bloqueada temporalmente debido a demasiados intentos fallidos. Inténtalo más tarde.",
+    "account_disabled": "Esta cuenta ha sido desactivada",
+    "api_key_limit_reached": "Se alcanzó el límite máximo de claves de API activas ({limit})"
+  },
+  "validation": {
+    "password_min_length": "La contraseña debe tener al menos 8 caracteres",
+    "password_max_length": "La contraseña debe tener como máximo 128 caracteres",
+    "password_complexity": "La contraseña debe contener al menos una letra y un número",
+    "password_too_common": "Esta contraseña es demasiado común. Elige una más segura.",
+    "username_min_length": "El nombre de usuario debe tener al menos 4 caracteres",
+    "username_max_length": "El nombre de usuario debe tener como máximo 20 caracteres",
+    "username_chars": "El nombre de usuario solo puede contener letras, números y guiones bajos (_)",
+    "username_digits_only": "El nombre de usuario no puede contener solo números",
+    "file_max_size": "El archivo no puede superar los {max_size_mb}MB",
+    "invalid_image_format": "Formato de imagen inválido. Usa solo .png o .jpg",
+    "image_min_width": "El ancho mínimo permitido es {min_width}px (Subido: {width}px)",
+    "image_min_height": "La altura mínima permitida es {min_height}px (Subido: {height}px)",
+    "image_aspect_ratio": "La imagen debe tener una relación de aspecto {ratio_desc} de aproximadamente {target_ratio}:1. (Subido: {current_ratio}:1)",
+    "ratio_horizontal": "horizontal",
+    "ratio_square": "cuadrada",
+    "invalid_image_file": "Archivo inválido o dañado. No es una imagen real."
+  },
+  "admin": {
+    "user_not_found": "Usuario no encontrado",
+    "cannot_change_superadmin_role": "No se puede cambiar el rol de un superadministrador",
+    "cannot_disable_superadmin": "No se puede desactivar una cuenta de superadministrador",
+    "invalid_role": "Rol inválido. Usa 'user' o 'admin'"
+  },
+  "emails": {
+    "welcome_subject": "Bienvenido a {project_name}",
+    "welcome_title": "¡Bienvenido a {project_name}!",
+    "welcome_greeting": "¡Hola, {username}!",
+    "welcome_body": "Tu cuenta ha sido creada con éxito. Ya puedes acceder a la plataforma y comenzar a usar todas las funciones.",
+    "welcome_cta": "Acceder a la Plataforma",
+    "welcome_footer": "Si no realizaste este registro, ignora este correo.",
+    "recovery_subject": "Recuperación de Contraseña - {project_name}",
+    "recovery_title": "Recuperación de Contraseña",
+    "recovery_greeting": "¡Hola, {username}!",
+    "recovery_body": "Recibimos una solicitud para restablecer la contraseña de tu cuenta en {project_name}.",
+    "recovery_cta": "Restablecer Mi Contraseña",
+    "recovery_footer": "Este enlace caduca en 1 hora. Si no solicitaste este cambio, ignora este correo.",
+    "verify_subject": "Verifica tu correo - {project_name}",
+    "verify_title": "Verifica tu correo electrónico",
+    "verify_greeting": "¡Hola, {username}!",
+    "verify_body": "Por favor, confirma tu dirección de correo electrónico para activar tu cuenta en {project_name}.",
+    "verify_cta": "Verificar Correo",
+    "verify_footer": "Este enlace caduca en 24 horas. Si no realizaste este registro, ignora este correo."
+  }
+}
