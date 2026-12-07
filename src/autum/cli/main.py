@@ -9,6 +9,7 @@ import subprocess
 import sys
 from typing import List, Optional
 
+from ..nitro import install_nitro, run_mcp_server, update_nitro
 from .module_generator import generate_module
 from .publish import PUBLISH_TAGS, publish_assets
 from .scaffold import scaffold_new_project
@@ -312,7 +313,7 @@ def cmd_new(
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="autum",
-        description="Autum Stack Py CLI (inspired by Laravel Artisan)",
+        description="Autum Stack Py CLI",
     )
     parser.add_argument(
         "--root",
@@ -391,6 +392,31 @@ def build_parser() -> argparse.ArgumentParser:
     )
     pub_p.add_argument("--force", action="store_true", help="Overwrite existing files")
 
+    # nitro:install
+    ni_p = subparsers.add_parser(
+        "nitro:install",
+        help="Install Autum Nitro AI guidelines, Agent Skills, and MCP configuration",
+    )
+    ni_p.add_argument(
+        "--agents",
+        default="all",
+        help="Comma-separated targets: agents,claude,cursor,copilot,all (default: all)",
+    )
+    ni_p.add_argument("--no-mcp", action="store_true", help="Skip generating MCP config files")
+    ni_p.add_argument("--no-skills", action="store_true", help="Skip installing .agents/skills")
+
+    # nitro:update
+    subparsers.add_parser(
+        "nitro:update",
+        help="Refresh Autum Nitro guidelines, skills, and MCP configuration",
+    )
+
+    # nitro:mcp
+    subparsers.add_parser(
+        "nitro:mcp",
+        help="Start the Autum Nitro MCP server over stdio",
+    )
+
     return parser
 
 
@@ -442,6 +468,27 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
     if args.command == "publish":
         return cmd_publish(root=root, tag=args.tag, force=args.force)
+    if args.command == "nitro:install":
+        agent_list = [a.strip() for a in args.agents.split(",") if a.strip()]
+        written = install_nitro(
+            root=root,
+            agents=agent_list,
+            with_mcp=not args.no_mcp,
+            with_skills=not args.no_skills,
+        )
+        for file_path in written:
+            print(f"✔ Nitro wrote {file_path}")
+        return 0
+    if args.command == "nitro:update":
+        updated = update_nitro(root=root)
+        if not updated:
+            print("ℹ No existing Autum Nitro files found. Run 'autum nitro:install' first.")
+            return 0
+        for file_path in updated:
+            print(f"✔ Nitro updated {file_path}")
+        return 0
+    if args.command == "nitro:mcp":
+        return run_mcp_server(root=root)
 
     parser.print_help()
     return 1

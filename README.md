@@ -69,7 +69,8 @@ For full customization with custom SQLAlchemy models (`user_model`, `api_key_mod
 - **`autum.storage`**: Pluggable storage service supporting local filesystem, S3-compatible object storage, and Google Cloud Storage.
 - **`autum.i18n`**: JSON locale engine with framework defaults and application-level overrides.
 - **`autum.observability`**: JSON structured logging with secret redaction, audit log helpers, Sentry integration, and frontend log ingestion endpoint.
-- **`autum.cli`**: Artisan-inspired CLI (`autum`).
+- **`autum.cli`**: Integrated project CLI (`autum`).
+- **`autum.nitro`**: AI-assisted development toolkit (tailored guidelines, `.agents/skills`, and `stdio` MCP server).
 
 ---
 
@@ -86,6 +87,9 @@ For full customization with custom SQLAlchemy models (`user_model`, `api_key_mod
 | `autum test` | Run backend and frontend test suites |
 | `autum make:module <Name>` | Scaffold a full-stack CRUD module (or `--api-only`) |
 | `autum publish --tag <tag>` | Publish framework assets (`locales`, `emails`, `infra`, `config`, `migrations`) |
+| `autum nitro:install` | Install AI guidelines, Agent Skills (`.agents/skills`), and MCP config (`.mcp.json`) |
+| `autum nitro:update` | Refresh Nitro guidelines and skills while preserving `.ai/rules/` |
+| `autum nitro:mcp` | Start the Autum Nitro MCP server over `stdio` |
 
 ---
 
